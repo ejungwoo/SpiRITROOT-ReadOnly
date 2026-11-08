@@ -1,9 +1,11 @@
-cmake_minimum_required(VERSION 3.0 FATAL_ERROR)
+cmake_minimum_required(VERSION 3.5 FATAL_ERROR)
 project(SpiRITROOT-ReadOnly)
 
 list(APPEND PRJ_SOURCE_DIRECTORY_LIST
   source/format/
   source/global/
+  source/converter/
+  source/decoder/
 )
 
 list(APPEND CMAKE_PREFIX_PATH $ENV{ROOTSYS})
@@ -23,6 +25,7 @@ endforeach(_directory)
 
 include_directories(${CMAKE_SOURCE_DIR}/log)
 add_definitions(${ROOT_CXX_FLAGS})
+add_compile_options(-include TString.h)
 
 foreach(_name ${PRJ_SOURCE_NAME_LIST})
   ROOT_GENERATE_DICTIONARY(${PRJ_${_name}_G_NAME}

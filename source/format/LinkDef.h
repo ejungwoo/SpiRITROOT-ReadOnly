@@ -6,6 +6,7 @@
 
 #pragma link C++ class STRawEvent+;
 #pragma link C++ class STPad+;
+#pragma link C++ class STAuxHeader+;
 #pragma link C++ class STHit+;
 #pragma link C++ class STHitCluster+;
 #pragma link C++ class STHitClusterRich+;
