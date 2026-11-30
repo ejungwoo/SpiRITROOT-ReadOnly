@@ -548,6 +548,14 @@ GETCoboFrame *GETDecoder::GetCoboFrame(Int_t frameID)
       endByte = startByte + fBasicFrameHeader -> GetFrameSize();
     }
 
+    // A truncated FRIBDAQ file (only the start of a run copied) has no END RUN item and ends inside a frame:
+    // treat the last complete frame as the end, as an END RUN item would. Never true for a complete file.
+    if (fIsFRIBDAQ && (!fData.good() || endByte > fDataSize)) {
+      fIsFRIBDataEnded = kTRUE;
+      CheckEndOfData();
+      continue;
+    }
+
     fFrameInfo = (GETFrameInfo *) fFrameInfoArray -> ConstructedAt(fFrameInfoIdx++);
     fFrameInfo -> SetDataID(fCurrentDataID);
     fFrameInfo -> SetStartByte(startByte);

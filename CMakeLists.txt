@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.5 FATAL_ERROR)
+cmake_minimum_required(VERSION 3.10 FATAL_ERROR)
 project(SpiRITROOT-ReadOnly)
 
 list(APPEND PRJ_SOURCE_DIRECTORY_LIST
@@ -43,3 +43,6 @@ endforeach(_name)
 
 add_library(SpiRIROOT-ReadOnly SHARED ${PRJ_LIB_LIST})
 target_link_libraries(SpiRIROOT-ReadOnly ${ROOT_LIBRARIES})
+
+# <build>/rootlogon.C loads this library by its absolute path (.dylib on macOS, .so on Linux)
+configure_file(${CMAKE_SOURCE_DIR}/macros/rootlogon.C.in ${CMAKE_BINARY_DIR}/rootlogon.C @ONLY)

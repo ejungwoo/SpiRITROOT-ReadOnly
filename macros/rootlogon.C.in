@@ -1,0 +1,12 @@
+// SpiRITROOT-ReadOnly logon macro, written by cmake into the build folder as rootlogon.C.
+// Use it as the .rootlogon.C of a working folder (cp <build>/rootlogon.C .rootlogon.C),
+// or for every ROOT session with  Rint.Logon: <build>/rootlogon.C  in ~/.rootrc.
+// SPIRITROOT_READONLY is the repository folder; the example macros take parameters/ from there.
+{
+  gSystem->Setenv("SPIRITROOT_READONLY", "@CMAKE_SOURCE_DIR@");
+  TString lib = "@CMAKE_BINARY_DIR@/libSpiRIROOT-ReadOnly@CMAKE_SHARED_LIBRARY_SUFFIX@";
+  if (gSystem->Load(lib) >= 0)
+    cout << "++ SpiRITROOT-ReadOnly (" << lib << ")" << endl;
+  else
+    cout << "FAILED loading " << lib << endl;
+}

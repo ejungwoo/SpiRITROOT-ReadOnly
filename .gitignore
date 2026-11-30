@@ -1,0 +1,6 @@
+build/
+build*/
+*.d
+*.so
+*.dylib
+*.pcm
