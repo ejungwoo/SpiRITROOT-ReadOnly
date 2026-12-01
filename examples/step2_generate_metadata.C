@@ -5,9 +5,9 @@
 //   <outDir>/run_NNNN/dataList.txt       (a copy of dataList)
 // dataList: text file with the raw file paths, CoBo by CoBo in order; a file ending with "00.evt" starts the next CoBo
 // (the same rule as /data/RB230064/lokotko/reco_template/generateMetadata/generateMetadata.C on HOKUSAI).
-// usage: root -l -b -q 'generate_metadata.C(1240, "run_1240/dataList.txt", "out")'
+// usage: root -l -b -q 'step2_generate_metadata.C(1240, "run_1240/dataList.txt", "out")'
 // Truncated raw files are fine: the scan stops at the last complete frame.
-void generate_metadata(Int_t runNo, TString dataList, TString outDir = ".")
+void step2_generate_metadata(Int_t runNo, TString dataList, TString outDir = ".")
 {
   auto core = new STCore(kTRUE);  // kTRUE = FRIBDAQ data
   core -> SetUseSeparatedData(kTRUE);
@@ -36,7 +36,7 @@ void generate_metadata(Int_t runNo, TString dataList, TString outDir = ".")
     metaList << Form("metadata/%s.meta.C%d.root", gSystem -> BaseName(first[i]), i) << endl;
   metaList.close();
   gSystem -> ChangeDirectory(here);
-  // keep the raw file list next to the metadata, so the folder is a complete run directory (raw_pad_plane.C)
+  // keep the raw file list next to the metadata, so the folder is a complete run directory (step4_quick_viewer.C)
   TString listCopy = outDir + Form("/run_%04d/dataList.txt", runNo);
   FileStat_t a, b;
   bool same = !gSystem->GetPathInfo(dataList, a) && !gSystem->GetPathInfo(listCopy, b) && a.fDev == b.fDev && a.fIno == b.fIno;

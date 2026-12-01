@@ -39,40 +39,9 @@ ROOT then prints `++ SpiRITROOT-ReadOnly (...)`.
 
 ## Examples
 
-The macros are in `macros/`.
+[`examples/`](examples/README.md) walks through one run step by step: put the raw files in place and list them, make the meta data, pick the gating grid noise file, look at events in a quick viewer (pad plane and pad waveforms), read raw data into a TTree, read a reconstruction file, and draw an event display. Each step is one macro, checked on run 1240.
 
-### Read a reconstruction file
-
-```bash
-root -l '<repo>/macros/read_reco.C("run1240_s00.reco.root")'
-```
-
-This counts `STHitCluster` and `STHelixTrack` over all events and draws the clusters of event 0 on the pad plane (z vs x). `read_reco.C("file", 3)` draws event 3. Warnings such as `no dictionary for class FairEventHeader` are harmless: those branches belong to FairRoot or genfit classes that this library does not have.
-
-### See an event in raw data
-
-A run folder holds:
-
-- `dataList.txt`: the raw files, CoBo by CoBo. A file ending with `00.evt` starts the next CoBo.
-- `metadataList.txt` and `metadata/`: for each CoBo, where every event is in the raw files.
-
-```bash
-root -l '<repo>/macros/raw_pad_plane.C("run_1240", "ggNoise1238.root")'
-```
-
-This draws the pad plane and the side view of the first event. `next()` goes to the next event, and clicking a pad shows its waveform. The second argument is the gating grid noise file of the run; with `""` the noise is not subtracted. The pad maps and the number of time buckets come from `parameters/`.
-
-### Make the meta data from the raw files
-
-The meta data do not have to be downloaded. `generate_metadata.C` scans the raw files and writes them:
-
-```bash
-root -l -b -q '<repo>/macros/generate_metadata.C(1240, "run_1240/dataList.txt", "out")'
-```
-
-This writes `out/run_1240/metadata/*.meta.C<i>.root`, `metadataList.txt` and a copy of `dataList.txt`, so `out/run_1240` is a run folder for `raw_pad_plane.C`. Raw files cut short (only the start of a run copied) are fine: the scan stops at the last complete frame.
-
-Checked with the first 100 MB of each CoBo of run 1240: the 712 frames per CoBo agree with the HOKUSAI meta data in every field (data file, event ID, event time, start and end byte). The scan took a few seconds.
+The meta data do not have to be downloaded: `examples/step2_generate_metadata.C` makes them from the raw files, also from files cut short (only the start of a run copied). Checked with the first 100 MB of each CoBo of run 1240: the 712 frames per CoBo agree with the HOKUSAI meta data in every field (data file, event ID, event time, start and end byte).
 
 ## Parameters
 

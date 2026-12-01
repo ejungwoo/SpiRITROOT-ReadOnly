@@ -1,9 +1,9 @@
 // Read a SpiRITROOT reconstruction file: STHitCluster and STHelixTrack of every event, and the clusters of one event.
-// usage: root -l 'read_reco.C("run1240_s00.reco.root")'          (needs the rootlogon of this library)
-//        root -l 'read_reco.C("run1240_s00.reco.root", 3)'       draws event 3 instead of event 0
+// usage: root -l 'step6_read_reco.C("run1240_s00.reco.root")'          (needs the rootlogon of this library)
+//        root -l 'step6_read_reco.C("run1240_s00.reco.root", 3)'       draws event 3 instead of event 0
 // The branches are TClonesArray in the tree cbmsim; branches written by FairRoot classes (FairEventHeader, genfit, ...)
 // have no dictionary here and print a warning, which is harmless.
-void read_reco(const char *file, Long64_t drawEvent = 0)
+void step6_read_reco(const char *file, Long64_t drawEvent = 0)
 {
   TChain chain("cbmsim");
   chain.Add(file);
