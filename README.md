@@ -11,11 +11,13 @@ It needs only ROOT (6.x) and CMake.
 
 ```bash
 git clone https://github.com/ejungwoo/SpiRITROOT-ReadOnly.git && cd SpiRITROOT-ReadOnly
-cmake -S . -B build && cmake --build build -j8 && REPO=$PWD
-cd ~/data/spirit/raw && cp $REPO/build/rootlogon.C .rootlogon.C       # folder holding run_1240/cobo00 ... cobo11
-$REPO/examples/step1_make_datalist.sh run_1240                          # skip 1 and 2 if run_1240 has metadata/
-root -l -b -q "$REPO/examples/step2_generate_metadata.C(1240, \"run_1240/dataList.txt\", \".\")"
-root -l "$REPO/examples/step4_quick_viewer.C(\"run_1240\", \"../ggNoise/ggNoise1238.root\")"
+cmake -S . -B build && cmake --build build -j8
+cd examples && cp ../build/rootlogon.C .rootlogon.C
+SPIRIT_DATA=~/data/spirit; RAW_DIR=$SPIRIT_DATA/raw; RUN_DIR=$RAW_DIR/run_1240   # RUN_DIR holds cobo00 ... cobo11/*.evt
+GG_FILE=$SPIRIT_DATA/ggNoise/ggNoise1238.root
+./step1_make_datalist.sh $RUN_DIR                                                  # skip 1 and 2 if RUN_DIR has metadata/
+root -l -b -q "step2_generate_metadata.C(1240, \"$RUN_DIR/dataList.txt\", \"$RAW_DIR\")"
+root -l "step4_quick_viewer.C(\"$RUN_DIR\", \"$GG_FILE\")"
 ```
 
 All steps: [`examples/README.md`](examples/README.md). Common errors:
@@ -23,7 +25,7 @@ All steps: [`examples/README.md`](examples/README.md). Common errors:
 - `unknown type name 'STCore'`: no `.rootlogon.C` in the folder where ROOT started; copy it there.
 - `FAILED loading ...` or `Symbol not found`: ROOT was upgraded; rebuild (`rm -rf build` and the `cmake` line).
 - `usage: ...`: the macro needs its arguments, inside the quotes as above.
-- `no run_1240/dataList.txt`: relative paths start where ROOT started.
+- `no .../dataList.txt`: wrong run folder, or a relative path from another folder; use full paths.
 
 ## Install
 

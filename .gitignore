@@ -6,3 +6,4 @@ build*/
 *.pcm
 .rootlogon.C
 *.swp
+*.root
