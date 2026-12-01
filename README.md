@@ -71,7 +71,7 @@ awk -v r=1240 '!/^#/ && NF && $1<=r && r<=$2 {print $3, $5; exit}' parameters/gg
 What it covers:
 
 - **2024-06, 124Xe**: the ranges of `run_reco_bulk2024.C` (the 2024 production macro on HOKUSAI). Runs outside them keep its default, GG run 1177, which is the last 2024 line.
-- **2024-11, 136Xe**: GG runs 1815, 1917 and 1918, from the same macro. The macro looks for these files in `common_2024/ggNoise/`, but they are only in `lokotko/reco_template/parameters/` on HOKUSAI; the table gives that location. Production logs from 2025-01 to 2025-04 show `ggNoise1815.root does not exist`, so those reconstructions ran without GG noise subtraction.
+- **2024-11, 136Xe**: GG runs 1815, 1917 and 1918, from the same macro. The macro looks for these files in `common_2024/ggNoise/`, but they are only in `lokotko/reco_template/parameters/` on HOKUSAI; the table gives that location. Production logs from 2025-01 to 2025-04 show `ggNoise1815.root does not exist`, so those reconstructions ran without GG noise subtraction. The 2026 production (`BulkReconstruction2026/run_reco_bulk2026.C`) uses GG run 1177 for all 136Xe runs instead; the table keeps the 136Xe GG runs.
 - **2016, Sn+Sn**: the "GG Run #" column of `parameters/runDB.csv` in the full SpiRITROOT (C. Y. Tsang, 2020). These files were on the MSU cluster and are not on HOKUSAI.
 
 ## Limits
