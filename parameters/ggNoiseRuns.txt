@@ -16,7 +16,7 @@
 # The macro reads common_2024/ggNoise/ggNoise<gg>.root, but 1815, 1917 and 1918 are not there (checked 2026-12-01);
 # they are in lokotko/reco_template/parameters/ and curtis/reco_tests/parameters/ (same md5). In 3620 production logs
 # (2025-01 to 2025-04, common_2024/reconstruction_master/slurm_log) ROOT says ggNoise1815.root does not exist, so those
-# splits were reconstructed without GG noise subtraction.
+# splits were reconstructed without GG noise subtraction. The same message is in 2026-05 logs (slurm_log_bulk, run 1642).
 # The 2026 production (common_2024/reconstruction_master/BulkReconstruction2026/run_reco_bulk2026.C, from 2026-06-02,
 # also in its 2026-09-26 backup) comments these lines out and uses GG run 1177 for every run above 1599. The table keeps
 # the GG runs measured in the 136Xe experiment; use 1177 to match that production.
