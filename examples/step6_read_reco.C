@@ -3,8 +3,12 @@
 //        root -l 'step6_read_reco.C("run1240_s00.reco.root", 3)'       draws event 3 instead of event 0
 // The branches are TClonesArray in the tree cbmsim; branches written by FairRoot classes (FairEventHeader, genfit, ...)
 // have no dictionary here and print a warning, which is harmless.
-void step6_read_reco(const char *file, Long64_t drawEvent = 0)
+void step6_read_reco(const char *file = "", Long64_t drawEvent = 0)
 {
+  if (TString(file) == "") {
+    cout << "usage: root -l 'step6_read_reco.C(\"run1240_s00.reco.root\", 2)'" << endl;
+    return;
+  }
   TChain chain("cbmsim");
   chain.Add(file);
   chain.SetBranchStatus("*", 0);

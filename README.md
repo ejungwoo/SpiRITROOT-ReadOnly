@@ -7,6 +7,60 @@ A small library for looking at SpiRIT TPC data without the full SpiRITROOT (Fair
 
 It needs only ROOT (6.x) and CMake.
 
+## Quick start
+
+From nothing to the event viewer of one run. Copy the blocks in order.
+
+**1. Build once** (details in [Install](#install)):
+
+```bash
+git clone https://github.com/ejungwoo/SpiRITROOT-ReadOnly.git
+cd SpiRITROOT-ReadOnly
+cmake -S . -B build && cmake --build build -j8
+REPO=$PWD
+```
+
+**2. Go to the folder that holds the run folder, and copy the logon there.** ROOT loads the library only through `.rootlogon.C` in the folder where it starts:
+
+```bash
+cd ~/data/spirit/raw        # your folder; it holds run_1240/
+cp $REPO/build/rootlogon.C .rootlogon.C
+```
+
+**3. Arrange the run folder.** One folder per CoBo with its raw files, and the GG noise file anywhere (here `../ggNoise/`):
+
+```
+~/data/spirit/raw/run_1240/cobo00/29Jun2024-111555-run-1240-00.evt
+...
+~/data/spirit/raw/run_1240/cobo11/29Jun2024-111555-run-1240-00.evt
+~/data/spirit/ggNoise/ggNoise1238.root
+```
+
+**4. List the raw files and make the meta data** (skip this if `run_1240` already has `dataList.txt`, `metadataList.txt` and `metadata/`; step 2 replaces existing meta data, for example a full-run copy from HOKUSAI, by the meta data of the files present):
+
+```bash
+$REPO/examples/step1_make_datalist.sh run_1240
+root -l -b -q "$REPO/examples/step2_generate_metadata.C(1240, \"run_1240/dataList.txt\", \".\")"
+```
+
+**5. Look at events.** Every argument goes inside the quotes:
+
+```bash
+root -l "$REPO/examples/step4_quick_viewer.C(\"run_1240\", \"../ggNoise/ggNoise1238.root\")"
+```
+
+Click a pad for its waveform; the Next and Prev buttons change the event. [`examples/README.md`](examples/README.md) explains every step and goes on to reading the data in your own code.
+
+Common errors:
+
+| message | cause and fix |
+|---|---|
+| `unknown type name 'STCore'`, `use of undeclared identifier` | The library is not loaded: there is no `.rootlogon.C` where ROOT started. Do step 2 in that folder, or start ROOT in the folder that has it. |
+| `FAILED loading .../libSpiRIROOT-ReadOnly.dylib`, `Symbol not found` | ROOT was upgraded or the library was not built. Build again: `rm -rf build && cmake -S . -B build && cmake --build build -j8`. |
+| a macro prints `usage: ...` | It was started without its arguments. Give them inside the quotes as in step 5. |
+| `no run_1240/dataList.txt (step 1)` | Relative paths start from the folder where ROOT started. Start ROOT in the folder that holds `run_1240`, or give full paths. |
+| `no .../parameters/ST.parameters.2024Spring.par` | `SPIRITROOT_READONLY` is not set: the `.rootlogon.C` is an old copy. Copy `build/rootlogon.C` again. |
+
 ## Install
 
 macOS:

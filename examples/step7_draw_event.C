@@ -58,8 +58,12 @@ void ev(Long64_t event, const char *png = "")
 
 void next() { ev(fEvent + 1); }
 
-void step7_draw_event(const char *file, Long64_t event = 0, const char *png = "")
+void step7_draw_event(const char *file = "", Long64_t event = 0, const char *png = "")
 {
+  if (TString(file) == "") {
+    cout << "usage: root -l 'step7_draw_event.C(\"run1240_s00.reco.root\", 2)'" << endl;
+    return;
+  }
   fFile = file;
   fChain = new TChain("cbmsim");
   fChain->Add(file);

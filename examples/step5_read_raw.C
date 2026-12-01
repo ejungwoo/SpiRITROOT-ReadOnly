@@ -4,8 +4,12 @@
 // Output: tree "pads" (event, eventID, row, layer, maxADC, maxTb) and TH2D "sumMaxADC" (layer vs row) in the output file.
 #include "open_run.C"
 
-void step5_read_raw(TString runDir, TString ggFile = "", Int_t nEvents = 10, TString out = "raw_pads.root", Double_t threshold = 50)
+void step5_read_raw(TString runDir = "", TString ggFile = "", Int_t nEvents = 10, TString out = "raw_pads.root", Double_t threshold = 50)
 {
+  if (runDir == "") {
+    cout << "usage: root -l -b -q 'step5_read_raw.C(\"run_1240\", \"ggNoise1238.root\", 5, \"raw_pads.root\")'" << endl;
+    return;
+  }
   Int_t numTbs = 0;
   auto core = open_run(runDir, ggFile, numTbs);
   if (!core) return;

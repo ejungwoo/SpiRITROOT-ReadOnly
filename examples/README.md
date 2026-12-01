@@ -2,14 +2,25 @@
 
 These steps take you from the raw files of one 2024 run to looking at its events and reading them in your own code. Each step is one macro or script in this folder.
 
-Before you start:
+## Quick start
 
-1. Build the library and put its rootlogon in your working folder (see the main [README](../README.md)):
-   ```bash
-   cd <work>
-   cp <repo>/build/rootlogon.C .rootlogon.C
-   ```
-2. Set `E=<repo>/examples` in your shell to shorten the commands below.
+Run everything from the folder that holds the run folder (`run_1240/` with `cobo00` ... `cobo11`), not from this `examples/` folder. ROOT loads the library only through `.rootlogon.C` in the folder where it starts.
+
+```bash
+REPO=~/Research/SpiRITROOT-ReadOnly          # where you cloned and built it (main README)
+E=$REPO/examples
+cd ~/data/spirit/raw                         # holds run_1240/
+cp $REPO/build/rootlogon.C .rootlogon.C
+$E/step1_make_datalist.sh run_1240
+root -l -b -q "$E/step2_generate_metadata.C(1240, \"run_1240/dataList.txt\", \".\")"   # skip if run_1240 has metadata/ already
+root -l "$E/step4_quick_viewer.C(\"run_1240\", \"../ggNoise/ggNoise1238.root\")"
+```
+
+- `unknown type name 'STCore'`: no `.rootlogon.C` where ROOT started. Copy it there (the `cp` line).
+- A macro prints `usage: ...`: it needs arguments. Write them inside the quotes, as above.
+- `no run_1240/dataList.txt`: ROOT started in another folder. Relative paths start from where ROOT started.
+
+More errors and their fixes are in the main [README](../README.md#quick-start). The steps below explain each command.
 
 The commands were run on the first 100 MB of each CoBo of run 1240 (2024, 124Xe, anodes 12–14 at 960 V). The pictures come from those runs.
 

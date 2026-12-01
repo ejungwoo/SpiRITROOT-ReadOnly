@@ -7,8 +7,13 @@
 // (the same rule as /data/RB230064/lokotko/reco_template/generateMetadata/generateMetadata.C on HOKUSAI).
 // usage: root -l -b -q 'step2_generate_metadata.C(1240, "run_1240/dataList.txt", "out")'
 // Truncated raw files are fine: the scan stops at the last complete frame.
-void step2_generate_metadata(Int_t runNo, TString dataList, TString outDir = ".")
+void step2_generate_metadata(Int_t runNo = -1, TString dataList = "", TString outDir = ".")
 {
+  if (runNo < 0 || dataList == "") {
+    cout << "usage: root -l -b -q 'step2_generate_metadata.C(1240, \"run_1240/dataList.txt\", \".\")'" << endl;
+    cout << "       writes <outDir>/run_NNNN/metadata/ and metadataList.txt" << endl;
+    return;
+  }
   auto core = new STCore(kTRUE);  // kTRUE = FRIBDAQ data
   core -> SetUseSeparatedData(kTRUE);
 

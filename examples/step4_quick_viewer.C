@@ -154,8 +154,13 @@ void set_gain(int layer, double factor)
   draw_panel(fFrame);
 }
 
-void step4_quick_viewer(TString runDir, TString ggFile = "", const char *png = "", bool panelMode = true)
+void step4_quick_viewer(TString runDir = "", TString ggFile = "", const char *png = "", bool panelMode = true)
 {
+  if (runDir == "") {
+    cout << "usage: root -l 'step4_quick_viewer.C(\"run_1240\", \"ggNoise1238.root\")'" << endl;
+    cout << "       run_1240 holds dataList.txt, metadataList.txt and metadata/ (steps 1 and 2); \"\" for no GG file" << endl;
+    return;
+  }
   fCore = open_run(runDir, ggFile, fNumTbs);
   if (!fCore) return;
   TString name = gSystem->BaseName(runDir);

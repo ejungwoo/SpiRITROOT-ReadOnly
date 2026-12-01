@@ -6,6 +6,7 @@
 # dataList.txt lists them with absolute paths, CoBo by CoBo, and within a CoBo by file number.
 # The decoder starts a new CoBo at every file ending with "00.evt", so each CoBo must have its -00.evt file.
 set -euo pipefail
+if [ $# -ne 1 ] || [ ! -d "$1" ]; then echo "usage: $0 RUN_DIR   (RUN_DIR holds cobo00 ... cobo11 with the raw .evt files)"; exit 1; fi
 dir=$(cd "$1" && pwd)
 out=$dir/dataList.txt
 : > "$out"
