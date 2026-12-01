@@ -84,6 +84,27 @@ Checked with the first 100 MB of each CoBo of run 1240: the 712 frames per CoBo 
 
 `STParReader::GetFilePar` finds `ST.files.par` next to the parameter file and resolves its `parameters/...` lines against the folder above it, so the files work from this repository. Only indices 2 and 3 of `ST.files.par` are included here; the other lines name files of the full SpiRITROOT.
 
+### Gating grid noise run of each run: `ggNoiseRuns.txt`
+
+The gating grid (GG) noise to subtract depends on the run. `parameters/ggNoiseRuns.txt` lists, per run range, the GG run and where its `ggNoise` file is:
+
+```
+# first_run  last_run  gg_run  experiment  file
+1239  1249  1238   2024_124Xe   /data/RB230064/common_2024/ggNoise/ggNoise1238.root
+```
+
+The answer for a run is the first line with `first_run <= run <= last_run`. For example, in a shell:
+
+```bash
+awk -v r=1240 '!/^#/ && NF && $1<=r && r<=$2 {print $3, $5; exit}' parameters/ggNoiseRuns.txt
+```
+
+What it covers:
+
+- **2024-06, 124Xe**: the ranges of `run_reco_bulk2024.C` (the 2024 production macro on HOKUSAI). Runs outside them keep its default, GG run 1177, which is the last 2024 line.
+- **2024-11, 136Xe**: GG runs 1815, 1917 and 1918, from the same macro. The macro looks for these files in `common_2024/ggNoise/`, but they are only in `lokotko/reco_template/parameters/` on HOKUSAI; the table gives that location. Production logs from 2025-01 to 2025-04 show `ggNoise1815.root does not exist`, so those reconstructions ran without GG noise subtraction.
+- **2016, Sn+Sn**: the "GG Run #" column of `parameters/runDB.csv` in the full SpiRITROOT (C. Y. Tsang, 2020). These files were on the MSU cluster and are not on HOKUSAI.
+
 ## Limits
 
 - No FairRoot classes, no genfit, no Geant: it cannot run the reconstruction or read `FairEventHeader`, `STBeamInfo`, genfit tracks and similar branches.

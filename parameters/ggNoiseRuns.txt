@@ -1,0 +1,75 @@
+# Gating grid (GG) noise run of each SpiRIT run: which ggNoise file to subtract when decoding raw data.
+# Columns: first_run  last_run  gg_run  experiment  file
+# Lookup: the first line whose first_run <= run <= last_run. Lines starting with # are comments.
+#
+# 2024-06, 124Xe (FRIBDAQ). Source: run_reco_bulk2024.C lines 73-90 (HOKUSAI common_2024/reconstruction_master, 2025-12-17).
+# The macro starts from 1177 and overrides it per range; runs in no range (1177, 1238, 1250, 1323 themselves and
+# runs below 1160) keep the default 1177, written here as the last 2024 line.
+1160  1176  1159   2024_124Xe         /data/RB230064/common_2024/ggNoise/ggNoise1159.root
+1178  1237  1177   2024_124Xe         /data/RB230064/common_2024/ggNoise/ggNoise1177.root
+1239  1249  1238   2024_124Xe         /data/RB230064/common_2024/ggNoise/ggNoise1238.root
+1251  1322  1250   2024_124Xe         /data/RB230064/common_2024/ggNoise/ggNoise1250.root
+1324  1610  1323   2024_124Xe         /data/RB230064/common_2024/ggNoise/ggNoise1323.root
+#
+# 2024-11, 136Xe (FRIBDAQ). Same macro. Its comment on 1815 reads "Should be 1918?".
+# 1865-1906: ground plane not grounded (GG run 1917); 1907 and later: grounded (1918).
+# The macro reads common_2024/ggNoise/ggNoise<gg>.root, but 1815, 1917 and 1918 are not there (checked 2026-12-01);
+# they are in lokotko/reco_template/parameters/ and curtis/reco_tests/parameters/ (same md5). In 3620 production logs
+# (2025-01 to 2025-04, common_2024/reconstruction_master/slurm_log) ROOT says ggNoise1815.root does not exist, so those
+# splits were reconstructed without GG noise subtraction.
+1611  1864  1815   2024_136Xe         /data/RB230064/lokotko/reco_template/parameters/ggNoise1815.root
+1865  1906  1917   2024_136Xe         /data/RB230064/lokotko/reco_template/parameters/ggNoise1917.root
+1907  2199  1918   2024_136Xe         /data/RB230064/lokotko/reco_template/parameters/ggNoise1918.root
+1100  1610  1177   2024_124Xe_default /data/RB230064/common_2024/ggNoise/ggNoise1177.root
+#
+# 2016, Sn+Sn at RIKEN (GET data, older format). Source: SpiRITROOT develop parameters/runDB.csv (column "GG Run #",
+# C. Y. Tsang, 2020-04-15), read by STParameters for run_reco_experiment_auto.C. The files were under the MSU path below;
+# they are not on HOKUSAI. Ranges join runs with the same system and GG run that are at most 3 apart.
+2272  2276  2263   2016_108Sn+112Sn   /mnt/spirit/rawdata/misc/Frozen_Information_For_SpiRIT_Analysis/Aug2019/ggNoise/ggNoise_2263.root
+2283  2289  2263   2016_108Sn+112Sn   /mnt/spirit/rawdata/misc/Frozen_Information_For_SpiRIT_Analysis/Aug2019/ggNoise/ggNoise_2263.root
+2291  2291  2290   2016_108Sn+112Sn   /mnt/spirit/rawdata/misc/Frozen_Information_For_SpiRIT_Analysis/Aug2019/ggNoise/ggNoise_2290.root
+2310  2315  2290   2016_108Sn+112Sn   /mnt/spirit/rawdata/misc/Frozen_Information_For_SpiRIT_Analysis/Aug2019/ggNoise/ggNoise_2290.root
+2320  2320  2290   2016_108Sn+112Sn   /mnt/spirit/rawdata/misc/Frozen_Information_For_SpiRIT_Analysis/Aug2019/ggNoise/ggNoise_2290.root
+2322  2325  2321   2016_108Sn+112Sn   /mnt/spirit/rawdata/misc/Frozen_Information_For_SpiRIT_Analysis/Aug2019/ggNoise/ggNoise_2321.root
+2331  2341  2321   2016_108Sn+112Sn   /mnt/spirit/rawdata/misc/Frozen_Information_For_SpiRIT_Analysis/Aug2019/ggNoise/ggNoise_2321.root
+2362  2363  2321   2016_108Sn+112Sn   /mnt/spirit/rawdata/misc/Frozen_Information_For_SpiRIT_Analysis/Aug2019/ggNoise/ggNoise_2321.root
+2368  2402  2321   2016_108Sn+112Sn   /mnt/spirit/rawdata/misc/Frozen_Information_For_SpiRIT_Analysis/Aug2019/ggNoise/ggNoise_2321.root
+2429  2434  2321   2016_108Sn+112Sn   /mnt/spirit/rawdata/misc/Frozen_Information_For_SpiRIT_Analysis/Aug2019/ggNoise/ggNoise_2321.root
+2437  2442  2435   2016_108Sn+112Sn   /mnt/spirit/rawdata/misc/Frozen_Information_For_SpiRIT_Analysis/Aug2019/ggNoise/ggNoise_2435.root
+2453  2453  2435   2016_108Sn+112Sn   /mnt/spirit/rawdata/misc/Frozen_Information_For_SpiRIT_Analysis/Aug2019/ggNoise/ggNoise_2435.root
+2461  2463  2464   2016_108Sn+112Sn   /mnt/spirit/rawdata/misc/Frozen_Information_For_SpiRIT_Analysis/Aug2019/ggNoise/ggNoise_2464.root
+2501  2509  2504   2016_108Sn+112Sn   /mnt/spirit/rawdata/misc/Frozen_Information_For_SpiRIT_Analysis/Aug2019/ggNoise/ggNoise_2504.root
+2542  2548  2545   2016_112Sn+124Sn   /mnt/spirit/rawdata/misc/Frozen_Information_For_SpiRIT_Analysis/Aug2019/ggNoise/ggNoise_2545.root
+2552  2575  2545   2016_112Sn+124Sn   /mnt/spirit/rawdata/misc/Frozen_Information_For_SpiRIT_Analysis/Aug2019/ggNoise/ggNoise_2545.root
+2578  2601  2576   2016_112Sn+124Sn   /mnt/spirit/rawdata/misc/Frozen_Information_For_SpiRIT_Analysis/Aug2019/ggNoise/ggNoise_2576.root
+2617  2623  2576   2016_112Sn+124Sn   /mnt/spirit/rawdata/misc/Frozen_Information_For_SpiRIT_Analysis/Aug2019/ggNoise/ggNoise_2576.root
+2841  2843  2842   2016_132Sn+124Sn   /mnt/spirit/rawdata/misc/Frozen_Information_For_SpiRIT_Analysis/Aug2019/ggNoise/ggNoise_2842.root
+2844  2861  2853   2016_132Sn+124Sn   /mnt/spirit/rawdata/misc/Frozen_Information_For_SpiRIT_Analysis/Aug2019/ggNoise/ggNoise_2853.root
+2875  2875  2853   2016_132Sn+124Sn   /mnt/spirit/rawdata/misc/Frozen_Information_For_SpiRIT_Analysis/Aug2019/ggNoise/ggNoise_2853.root
+2877  2880  2876   2016_132Sn+124Sn   /mnt/spirit/rawdata/misc/Frozen_Information_For_SpiRIT_Analysis/Aug2019/ggNoise/ggNoise_2876.root
+2881  2884  2886   2016_132Sn+124Sn   /mnt/spirit/rawdata/misc/Frozen_Information_For_SpiRIT_Analysis/Aug2019/ggNoise/ggNoise_2886.root
+2887  2894  2876   2016_132Sn+124Sn   /mnt/spirit/rawdata/misc/Frozen_Information_For_SpiRIT_Analysis/Aug2019/ggNoise/ggNoise_2876.root
+2896  2905  2895   2016_132Sn+124Sn   /mnt/spirit/rawdata/misc/Frozen_Information_For_SpiRIT_Analysis/Aug2019/ggNoise/ggNoise_2895.root
+2907  2907  2906   2016_132Sn+124Sn   /mnt/spirit/rawdata/misc/Frozen_Information_For_SpiRIT_Analysis/Aug2019/ggNoise/ggNoise_2906.root
+2914  2917  2906   2016_132Sn+124Sn   /mnt/spirit/rawdata/misc/Frozen_Information_For_SpiRIT_Analysis/Aug2019/ggNoise/ggNoise_2906.root
+2919  2927  2918   2016_132Sn+124Sn   /mnt/spirit/rawdata/misc/Frozen_Information_For_SpiRIT_Analysis/Aug2019/ggNoise/ggNoise_2918.root
+2929  2936  2928   2016_132Sn+124Sn   /mnt/spirit/rawdata/misc/Frozen_Information_For_SpiRIT_Analysis/Aug2019/ggNoise/ggNoise_2928.root
+2939  2946  2938   2016_132Sn+124Sn   /mnt/spirit/rawdata/misc/Frozen_Information_For_SpiRIT_Analysis/Aug2019/ggNoise/ggNoise_2938.root
+2948  2948  2947   2016_132Sn+124Sn   /mnt/spirit/rawdata/misc/Frozen_Information_For_SpiRIT_Analysis/Aug2019/ggNoise/ggNoise_2947.root
+2955  2962  2947   2016_132Sn+124Sn   /mnt/spirit/rawdata/misc/Frozen_Information_For_SpiRIT_Analysis/Aug2019/ggNoise/ggNoise_2947.root
+2964  2973  2963   2016_132Sn+124Sn   /mnt/spirit/rawdata/misc/Frozen_Information_For_SpiRIT_Analysis/Aug2019/ggNoise/ggNoise_2963.root
+2975  2986  2974   2016_132Sn+124Sn   /mnt/spirit/rawdata/misc/Frozen_Information_For_SpiRIT_Analysis/Aug2019/ggNoise/ggNoise_2974.root
+2988  2993  2987   2016_132Sn+124Sn   /mnt/spirit/rawdata/misc/Frozen_Information_For_SpiRIT_Analysis/Aug2019/ggNoise/ggNoise_2987.root
+2997  2997  2987   2016_132Sn+124Sn   /mnt/spirit/rawdata/misc/Frozen_Information_For_SpiRIT_Analysis/Aug2019/ggNoise/ggNoise_2987.root
+2999  3003  2998   2016_132Sn+124Sn   /mnt/spirit/rawdata/misc/Frozen_Information_For_SpiRIT_Analysis/Aug2019/ggNoise/ggNoise_2998.root
+3007  3007  2998   2016_132Sn+124Sn   /mnt/spirit/rawdata/misc/Frozen_Information_For_SpiRIT_Analysis/Aug2019/ggNoise/ggNoise_2998.root
+3039  3039  3037   2016_132Sn+124Sn   /mnt/spirit/rawdata/misc/Frozen_Information_For_SpiRIT_Analysis/Aug2019/ggNoise/ggNoise_3037.root
+3059  3085  3060   2016_124Sn+112Sn   /mnt/spirit/rawdata/misc/Frozen_Information_For_SpiRIT_Analysis/Aug2019/ggNoise/ggNoise_3060.root
+3087  3095  3086   2016_124Sn+112Sn   /mnt/spirit/rawdata/misc/Frozen_Information_For_SpiRIT_Analysis/Aug2019/ggNoise/ggNoise_3086.root
+3097  3098  3096   2016_124Sn+112Sn   /mnt/spirit/rawdata/misc/Frozen_Information_For_SpiRIT_Analysis/Aug2019/ggNoise/ggNoise_3096.root
+3102  3103  3101   2016_124Sn+112Sn   /mnt/spirit/rawdata/misc/Frozen_Information_For_SpiRIT_Analysis/Aug2019/ggNoise/ggNoise_3101.root
+3138  3146  3131   2016_124Sn+112Sn   /mnt/spirit/rawdata/misc/Frozen_Information_For_SpiRIT_Analysis/Aug2019/ggNoise/ggNoise_3131.root
+3148  3159  3147   2016_124Sn+112Sn   /mnt/spirit/rawdata/misc/Frozen_Information_For_SpiRIT_Analysis/Aug2019/ggNoise/ggNoise_3147.root
+3165  3172  3163   2016_124Sn+112Sn   /mnt/spirit/rawdata/misc/Frozen_Information_For_SpiRIT_Analysis/Aug2019/ggNoise/ggNoise_3163.root
+3177  3177  3163   2016_124Sn+112Sn   /mnt/spirit/rawdata/misc/Frozen_Information_For_SpiRIT_Analysis/Aug2019/ggNoise/ggNoise_3163.root
+3179  3184  3178   2016_124Sn+112Sn   /mnt/spirit/rawdata/misc/Frozen_Information_For_SpiRIT_Analysis/Aug2019/ggNoise/ggNoise_3178.root
